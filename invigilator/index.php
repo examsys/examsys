@@ -128,10 +128,15 @@ if (!$lab_object and !$remote) {
             if ($papers[$id]['timing'] and !is_null($examstart)) {
                 // Does the submitted paperID correspond it to the currently iterated paper?
                 if ($paper_id === $id) {
+                    // Start button was pressed for the paper.
                     $invigilator_id = $userObject->get_user_ID();
                     $end_datetime = $log_lab_end_time->save($invigilator_id);
                     $papers[$id]['started'] = true;
                     $papers[$id]['start_date'] = date($configObject->get('cfg_long_time_php'));
+
+                    ob_end_clean();
+                    header('Location: ../invigilator/');
+                    exit(0);
                 }
             }
             $end = check_var('end_exam_form', param::FETCH_POST, false, false, true, param::ALPHA);
@@ -140,6 +145,7 @@ if (!$lab_object and !$remote) {
                 // Does the submitted paperID correspond it to the currently iterated paper?
 
                 if ($paper_id === $id) {
+                    // End at button was pressed for the paper.
                     $hour = check_var('hour', param::FETCH_POST, false, false, true, param::INT);
                     $minute = check_var('minute', param::FETCH_POST, false, false, true, param::INT);
                     $end_timestamp = date_utils::getTimestampFromTime($hour, $minute, $disptimezone);
