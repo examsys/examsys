@@ -83,24 +83,6 @@ jobs:
         run: grunt
         working-directory: ./examsys
 
-      - name: Promote translations to master branch
-        # This step should only run in the main repository.
-        if: ${{ github.repository == 'examsys/examsys' }}
-        uses: crowdin/github-action@v3
-        with:
-          upload_sources: true
-          upload_translations: false
-          download_translations: false
-          push_translations: false
-          push_sources: false
-          create_pull_request: false
-          upload_sources_args: --branch=master
-        env:
-          # A numeric ID, found at https://crowdin.com/project/<projectName>/tools/api
-          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
-          # Visit https://crowdin.com/settings#api-key to create this token
-          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
-
       - name: Create ExamSys release files
         run: |
           cp .github/workflows/exclude.txt exclude.txt
